@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="bg-recube" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#021c24"/>
+      <stop offset="60%" stop-color="#020f14"/>
+      <stop offset="100%" stop-color="#010608"/>
+    </radialGradient>
+    <linearGradient id="recube-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#0077B6"/>
+      <stop offset="100%" stop-color="#7B2CBF"/>
+    </linearGradient>
+    <filter id="glow-recube" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="cube-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#00E5FF" stroke-opacity="0.06" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg-recube)"/>
+  <rect width="1920" height="1080" fill="url(#cube-grid)"/>
+
+  <!-- Halo Cyber Cyan -->
+  <circle cx="1350" cy="540" r="400" fill="#00E5FF" opacity="0.20" filter="url(#glow-recube)"/>
+
+  <!-- Cube isométrique 3D Recube -->
+  <g transform="translate(1350, 520)" filter="url(#glow-recube)">
+    <!-- Face supérieure -->
+    <polygon points="0,-160 140,-80 0,0 -140,-80" fill="#00E5FF" opacity="0.9"/>
+    <!-- Face droite -->
+    <polygon points="0,0 140,-80 140,90 0,170" fill="#0096C7" opacity="0.85"/>
+    <!-- Face gauche -->
+    <polygon points="0,0 -140,-80 -140,90 0,170" fill="#023E8A" opacity="0.85"/>
+    <!-- Lignes de circuit / néon -->
+    <line x1="0" y1="-160" x2="0" y2="170" stroke="#ffffff" stroke-width="4" opacity="0.4"/>
+    <line x1="-140" y1="-80" x2="140" y2="90" stroke="#00E5FF" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- Titre Recube Edition -->
+  <g transform="translate(180, 380)">
+    <g filter="url(#glow-recube)">
+      <polygon points="60,0 120,35 120,105 60,140 0,105 0,35" fill="#021c24" stroke="url(#recube-grad)" stroke-width="8"/>
+      <text x="60" y="95" text-anchor="middle" font-family="sans-serif" font-size="70" font-weight="bold" fill="#00E5FF">R</text>
+    </g>
+
+    <text x="160" y="80" font-family="'Segoe UI', Roboto, sans-serif" font-size="95" font-weight="900" fill="#ffffff">FUZE<tspan fill="#00E5FF">OS</tspan></text>
+    <text x="165" y="135" font-family="'Segoe UI', Roboto, sans-serif" font-size="30" font-weight="700" fill="#00E5FF" letter-spacing="14">RECUBE EDITION</text>
+    
+    <rect x="165" y="160" width="580" height="6" rx="3" fill="url(#recube-grad)"/>
+    
+    <text x="165" y="220" font-family="'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="400" fill="#d6f8ff" opacity="0.9">« Le launcher nouvelle génération propulsé par FuzeCorp. »</text>
+    <text x="165" y="260" font-family="'Segoe UI', Roboto, sans-serif" font-size="18" font-style="italic" fill="#00E5FF">Paladium &amp; NationsGlory unifiés</text>
+  </g>
+
+  <g transform="translate(180, 940)">
+    <rect x="0" y="0" width="200" height="42" rx="8" fill="#021c24" stroke="#00E5FF" stroke-width="2"/>
+    <text x="100" y="27" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#00E5FF">RECUBE LAUNCHER</text>
+
+    <rect x="220" y="0" width="180" height="42" rx="8" fill="#021c24" stroke="#7B2CBF" stroke-width="2"/>
+    <text x="310" y="27" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#ffffff">ULTRA FAST BOOT</text>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# =====================================================================
+# FuzeOS — Lanceur Recube avec assistant d'installation si absent
+# =====================================================================
+APP=/opt/recube/Recube.AppImage
+[[ -x "$APP" ]] && exec "$APP" --no-sandbox "$@"
+
+for c in recube Recube recube-launcher; do
+  command -v "$c" >/dev/null && exec "$c" "$@"
+done
+
+if zenity --question --title="Recube Launcher" --text="Le Launcher Recube n'est pas encore installé sur cette machine.\n\nVoulez-vous lancer l'installation maintenant ?"; then
+  x-terminal-emulator -e bash -c 'sudo /usr/local/bin/install-recube.sh; read -rp "Installation terminée. Appuyez sur Entrée..."'
+fi

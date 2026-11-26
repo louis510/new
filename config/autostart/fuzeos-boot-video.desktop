@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Vidéo de Démarrage FuzeOS
+Comment=Joue l'animation vidéo officielle au lancement de session
+Exec=/usr/local/bin/fuzeos-boot-video
+Terminal=false
+StartupNotify=false
+X-GNOME-Autostart-Delay=1

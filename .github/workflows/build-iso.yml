@@ -1,0 +1,30 @@
+name: Construction Automatique ISO FuzeOS
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch: # Permet de lancer la création en 1 clic depuis le bouton sur GitHub
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Récupérer le code source
+        uses: actions/checkout@v4
+
+      - name: Installer les dépendances de compilation ISO
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso squashfs-tools isolinux syslinux-utils rsync wget curl
+
+      - name: Compiler l'ISO FuzeOS (FuzeCorp Edition)
+        run: |
+          chmod +x build-fuzeos.sh tools/*.sh scripts/*
+          sudo ./tools/build-iso-linux.sh
+
+      - name: Publier l'ISO en téléchargement direct
+        uses: actions/upload-artifact@v4
+        with:
+          name: FuzeOS-24.04-FuzeCorp-Edition-ISO
+          path: FuzeOS-24.04-FuzeCorp-Edition.iso
+          retention-days: 14

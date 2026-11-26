@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Fuze III (Chaîne Principale)
+Comment=La chaîne YouTube principale de Julien Guichon
+Exec=xdg-open https://www.youtube.com/@FuzeIII
+Icon=fuzeos-fuze3
+Terminal=false
+Categories=X-FuzeCorp;
+StartupNotify=true

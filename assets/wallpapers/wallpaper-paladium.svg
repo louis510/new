@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="bg-pala" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#241002"/>
+      <stop offset="60%" stop-color="#140702"/>
+      <stop offset="100%" stop-color="#080301"/>
+    </radialGradient>
+    <linearGradient id="pala-ore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B35"/>
+      <stop offset="50%" stop-color="#FF4500"/>
+      <stop offset="100%" stop-color="#B22222"/>
+    </linearGradient>
+    <filter id="glow-pala" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg-pala)"/>
+
+  <!-- Texture roche / minerais Paladium éparpillés -->
+  <g opacity="0.6">
+    <rect x="1100" y="200" width="60" height="60" rx="6" fill="#FF4500" filter="url(#glow-pala)"/>
+    <rect x="1250" y="160" width="40" height="40" rx="4" fill="#FF8C00"/>
+    <rect x="1450" y="220" width="80" height="80" rx="8" fill="#FF4500" filter="url(#glow-pala)"/>
+    <rect x="1650" y="320" width="50" height="50" rx="5" fill="#FF6B35"/>
+    <rect x="1550" y="650" width="90" height="90" rx="8" fill="#FF4500" filter="url(#glow-pala)"/>
+    <rect x="1200" y="750" width="50" height="50" rx="5" fill="#FF8C00"/>
+    <rect x="1050" y="680" width="70" height="70" rx="6" fill="#FF4500"/>
+    <rect x="1400" y="800" width="60" height="60" rx="6" fill="#FF6B35"/>
+  </g>
+
+  <!-- Pioche Paladium au centre droit -->
+  <g transform="translate(1300, 480) rotate(25)" filter="url(#glow-pala)">
+    <!-- Manche en obsidienne -->
+    <rect x="-15" y="-180" width="30" height="360" rx="6" fill="#140d24" stroke="#7B2CBF" stroke-width="4"/>
+    <!-- Tête de pioche en Paladium -->
+    <path d="M-150,-200 Q0,-240 150,-200 L110,-150 Q0,-175 -110,-150 Z" fill="url(#pala-ore)" stroke="#FFE4B5" stroke-width="4"/>
+  </g>
+
+  <!-- Titre Paladium Edition -->
+  <g transform="translate(180, 380)">
+    <g filter="url(#glow-pala)">
+      <polygon points="60,0 120,35 120,105 60,140 0,105 0,35" fill="#241002" stroke="url(#pala-ore)" stroke-width="8"/>
+      <text x="60" y="95" text-anchor="middle" font-family="sans-serif" font-size="70" font-weight="bold" fill="#FF8C00">P</text>
+    </g>
+
+    <text x="160" y="80" font-family="'Segoe UI', Roboto, sans-serif" font-size="95" font-weight="900" fill="#ffffff">FUZE<tspan fill="#FF4500">OS</tspan></text>
+    <text x="165" y="135" font-family="'Segoe UI', Roboto, sans-serif" font-size="30" font-weight="700" fill="#FF6B35" letter-spacing="14">PALADIUM EDITION</text>
+    
+    <rect x="165" y="160" width="580" height="6" rx="3" fill="url(#pala-ore)"/>
+    
+    <text x="165" y="220" font-family="'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="400" fill="#ffe2d6" opacity="0.9">« Forge ton empire bloc par bloc. »</text>
+    <text x="165" y="260" font-family="'Segoe UI', Roboto, sans-serif" font-size="18" font-style="italic" fill="#FF8C00">Optimisé PvP, Faction et minage intensif</text>
+  </g>
+
+  <g transform="translate(180, 940)">
+    <rect x="0" y="0" width="200" height="42" rx="8" fill="#1f0a05" stroke="#FF4500" stroke-width="2"/>
+    <text x="100" y="27" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FF8C00">100% PALADIUM</text>
+
+    <rect x="220" y="0" width="180" height="42" rx="8" fill="#1f0a05" stroke="#FF6B35" stroke-width="2"/>
+    <text x="310" y="27" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#ffffff">PVP / FACTION</text>
+  </g>
+</svg>

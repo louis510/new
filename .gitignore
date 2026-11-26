@@ -1,0 +1,6 @@
+# Ne pas envoyer les fichiers géants sur GitHub (limite GitHub = 100 Mo)
+*.iso
+*.vdi
+*.vmdk
+*.qcow2
+*.log

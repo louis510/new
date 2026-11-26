@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# =====================================================================
+# FuzeOS — Application Piège : Clé USB trouvée par terre
+# Référence directe à la vidéo : « J'ai déposé 100 Clés USB avec un Virus »
+# =====================================================================
+set -euo pipefail
+
+# 1. Alerte rouge
+zenity --warning --width=520 --title="🚨 ALERTE DE SÉCURITÉ FUZECORP" \
+  --text="<b>🚨 DANGER : PÉRIPHÉRIQUE INCONNU DÉTECTÉ ! 🚨</b>\n\nTu viens de cliquer sur une clé USB trouvée par terre !\nHeureusement que tu es sur <b>FuzeOS</b>...\n\n<i>(Référence : « J'ai déposé 100 Clés USB avec un Virus dans la rue »)</i>" || exit 0
+
+# 2. Faux scan antivirus ultra dramatique
+(
+  echo "10"; echo "# Connexion aux serveurs secrets de la FuzeCorp... 10%"; sleep 0.4
+  echo "25"; echo "# Analyse du payload suspect... 25%"; sleep 0.4
+  echo "45"; echo "# Détection d'un trojan 'Peluche-Didier.exe'... 45%"; sleep 0.5
+  echo "70"; echo "# Neutralisation de la menace avec une pioche en Paladium... 70%"; sleep 0.4
+  echo "90"; echo "# Désinfection par bloc d'obsidienne... 90%"; sleep 0.4
+  echo "100"; echo "# Terminé ! 100%"; sleep 0.2
+) | zenity --progress --title="FuzeCorp Antivirus Pro™ v4.2" --width=460 --auto-close
+
+# 3. Message de conclusion
+zenity --info --width=480 --title="Rapport de Sécurité FuzeCorp" \
+  --text="✅ <b>Menace neutralisée avec succès !</b>\n\nRésultat du scan : <b>0 virus actif, 1 peluche Didier sauvée.</b>\n\n<b>Moralité de Fuze III :</b> Ne branche JAMAIS une clé USB inconnue trouvée par terre !"

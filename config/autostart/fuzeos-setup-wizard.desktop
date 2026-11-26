@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Assistant de Configuration FuzeOS
+Comment=Configuration initiale du système FuzeCorp (OOBE)
+Exec=/usr/local/bin/fuzeos-setup-wizard
+Icon=fuzeos-setup
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true

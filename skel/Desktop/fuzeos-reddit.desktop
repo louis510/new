@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Reddit r/FuzeLeVrai
+Comment=Le subreddit officiel de la communauté de Fuze III
+Exec=xdg-open https://www.reddit.com/r/FuzeLeVrai/
+Icon=fuzeos-reddit
+Terminal=false
+Categories=X-FuzeCorp;
+StartupNotify=true

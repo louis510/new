@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Fuzay² (Actu & Business)
+Comment=Analyses, projets fous et coulisses du business
+Exec=xdg-open https://www.youtube.com/@FuzayAuCarre
+Icon=fuzeos-fuzay
+Terminal=false
+Categories=X-FuzeCorp;
+StartupNotify=true

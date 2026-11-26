@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# =====================================================================
+# FuzeOS — Commande 'didier'
+# =====================================================================
+set -euo pipefail
+
+# Art ASCII Didier en TrueColor
+echo ""
+echo -e "\e[1;38;2;123;44;191m    ╔════════════════════════════════════════╗\e[0m"
+echo -e "\e[1;38;2;123;44;191m    ║\e[0m       \e[1;38;2;0;229;255mDIDIER — DIRECTEUR GÉNÉRAL\e[0m       \e[1;38;2;123;44;191m║\e[0m"
+echo -e "\e[1;38;2;123;44;191m    ╚════════════════════════════════════════╝\e[0m"
+echo ""
+
+cat << "EOF"
+          ████████████████████████████████
+          ██  ████  ████████████  ████  ██
+          ██  ████  ████████████  ████  ██
+          ██  ████  ████████████  ████  ██
+          ██        ████████████        ██
+          ████████████████████████████████
+          ████████████████████████████████
+          ██    ████████████████████    ██
+          ████    ████████████████    ████
+          ██████                    ██████
+          ████████████████████████████████
+EOF
+
+echo ""
+FAITS=(
+  "Didier ne dort jamais : c'est un bloc d'obsidienne, il n'a pas de paupières."
+  "La FuzeCorp compte officiellement 1 employé, 1 bloc d'obsidienne et 0 comptable."
+  "Le département R&D de la FuzeCorp a pour devise : « On verra bien ce qui explose. »"
+  "Une peluche Didier met en moyenne 3 secondes à être vendue, et 3 semaines à être emballée."
+  "Selon des sources internes (Didier), la FuzeCorp est solvable. Didier ne sait pas ce que ça veut dire."
+  "Le bloc d'obsidienne est le seul actionnaire à n'avoir jamais demandé de dividendes."
+  "Capitaine Quiz n'existe pas. Réponse C."
+  "Rapport secret : la machine à café de la FuzeCorp tourne au Paladium pur."
+  "Didier a été nommé meilleur employé du mois pour la 84ème fois consécutive."
+  "Une pioche en diamant rebondit sur Didier sans lui causer la moindre égratignure."
+)
+
+FACT="${FAITS[$RANDOM % ${#FAITS[@]}]}"
+echo -e "  \e[1;38;2;255;69;0m⛏ FAIT FUZECORP :\e[0m \e[1;38;2;240;240;240m$FACT\e[0m"
+echo ""

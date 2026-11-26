@@ -1,0 +1,6 @@
+@define-color accent_color #7B2CBF;
+@define-color theme_selected_bg_color #7B2CBF;
+selection, *:selected {
+    background-color: #7B2CBF;
+    color: #ffffff;
+}

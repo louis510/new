@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Recube Launcher (Paladium / NationsGlory)
+Comment=Lanceur officiel du projet Recube
+Exec=/usr/local/bin/recube-launch
+Icon=fuzeos-recube
+Terminal=false
+Categories=X-FuzeCorp;Game;
+StartupNotify=true

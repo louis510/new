@@ -1,0 +1,7 @@
+[Configuration]
+FontName=Monospace 11
+MiscDefaultGeometry=110x32
+ColorForeground=#F0F0F5
+ColorBackground=#0D0D12
+ColorCursor=#00E5FF
+ColorPalette=#0D0D12;#FF4500;#7B2CBF;#FFB000;#00E5FF;#B565F0;#00BFD6;#E6E6F0;#2A2A38;#FF6B35;#9B4DDE;#FFD34D;#66F0FF;#D19CF7;#66E5F0;#FFFFFF

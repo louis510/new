@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="54" fill="#0D0D12"/>
+  <rect x="12" y="12" width="232" height="232" rx="46" fill="none" stroke="#00E5FF" stroke-width="8"/>
+  <!-- Manette gaming -->
+  <path d="M70,100 C70,85 85,75 100,75 L156,75 C171,75 186,85 186,100 L196,155 C200,175 178,185 165,170 L145,150 L111,150 L91,170 C78,185 56,175 60,155 Z" fill="#00E5FF"/>
+  <circle cx="95" cy="115" r="8" fill="#0D0D12"/>
+  <circle cx="161" cy="107" r="6" fill="#FF4500"/>
+  <circle cx="173" cy="119" r="6" fill="#FFB000"/>
+  <text x="128" y="222" text-anchor="middle" font-family="'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#ffffff">FIOUZE</text>
+</svg>

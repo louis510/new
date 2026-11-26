@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="54" fill="#0D0D12"/>
+  <rect x="12" y="12" width="232" height="232" rx="46" fill="none" stroke="#7B2CBF" stroke-width="8"/>
+  <text x="120" y="150" text-anchor="middle" font-family="'Segoe UI', Roboto, sans-serif" font-size="95" font-weight="900" fill="#FF8C00">F²</text>
+  <text x="128" y="222" text-anchor="middle" font-family="'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#ffffff">FUZAY²</text>
+</svg>

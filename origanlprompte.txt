@@ -1,0 +1,82 @@
+Tu es un développeur Linux expert spécialisé dans la création de distributions personnalisées (base Ubuntu/Debian). Je crée une distribution Linux complète sur le thème du youtubeur français Fuze III (Julien Guichon, créateur de la FuzeCorp), avec pour objectif de la rendre tellement travaillée et bourrée de références qu'elle puisse passer dans une de ses vidéos.
+
+Contraintes d'efficacité :
+- Donne-moi directement du code fonctionnel, complet et prêt à exécuter, avec des explications ultra-courtes (max 5 lignes entre les fichiers).
+- Base technique : Ubuntu 24.04 LTS ou Debian 12 (XFCE ou GNOME léger) personnalisable via un script d'automatisation complet (`build-fuzeos.sh`) que je pourrai exécuter dans une VM avant de packager l'ISO (via Cubic ou live-build).
+
+Voici tout le cahier des charges précis à intégrer dans le code :
+
+1. IDENTITÉ & THÈME VISUEL ("FuzeOS — FuzeCorp Edition") :
+   - Palette de couleurs : Noir obsidienne (#0D0D12), Violet Didier (#7B2CBF), Rouge-Orange Paladium (#FF4500), Cyan Recube (#00E5FF).
+   - Hostname par défaut : `fuzecorp-pc`, utilisateur par défaut : `didier`.
+   - Génère automatiquement un fond d'écran SVG haute définition (`fuzeos-wallpaper.svg`) représentant Didier (le bloc d'obsidienne avec son visage iconique) et le logo FuzeOS sur un fond géométrique style Minecraft/moderne, et configure-le comme fond d'écran par défaut.
+
+2. APPLICATIONS SPÉCIALES "CHAÎNES DE FUZE" (fichiers `.desktop` + icônes SVG générées + menu dédié "FuzeCorp") :
+   Crée une catégorie dans le menu des applications et des raccourcis bureau pour ouvrir directement ses chaînes (en mode application web ou navigateur) :
+   - "Fuze III (Chaîne Principale)" -> https://www.youtube.com/@FuzeIII
+   - "Fiouze (Gaming)" -> https://www.youtube.com/@FuzePlays
+   - "Fuzay² (Actu & Business)" -> https://www.youtube.com/@FuzayAuCarre
+   - "Capitaine Quiz (Chaîne Secrète)" -> https://www.youtube.com/@CapitaineQuiz
+   - "Reddit r/FuzeLeVrai" -> https://www.reddit.com/r/FuzeLeVrai/
+
+3. INTÉGRATION DU LAUNCHER RECUBE (ex-Paladium / NationsGlory) :
+   - Intègre dans le script d'installation le téléchargement et l'installation automatique du paquet Linux officiel du launcher Recube depuis `https://recube.gg/telecharger` (ou un script wrapper `install-recube.sh` qui récupère le `.deb` ou l'`.AppImage` officiel Linux x86_64 et crée son lanceur bureau avec une icône dédiée).
+
+4. EASTER EGGS & COMMANDES TERMINAL PERSONNALISÉES (`.bashrc` + scripts dans `/usr/local/bin/`) :
+   - Au lancement du terminal : bannière ASCII "FUZE OS" + mascotte Didier en ASCII + citation aléatoire de Fuze ("J'ai des idées débiles, et je les documente ici !", "Encore une peluche Didier vendue...", etc.) + infos système style `fastfetch`/`neofetch`.
+   - Commande `didier` : affiche Didier en grand dans le terminal et donne un fait aléatoire sur la FuzeCorp.
+   - Commande `geiger` (ref vidéo Uranium/Radioactivité) : affiche la température CPU et la charge RAM sous forme de compteur Geiger humoristique.
+   - Application piège sur le bureau : `"Cle_USB_Trouvee_Par_Terre.desktop"` (ref vidéo "J'ai déposé 100 Clés USB avec un Virus") qui ouvre une fenêtre graphique `zenity` humoristique : "ALERTE FUZECORP : Tu as branché une clé USB inconnue ! Heureusement que c'est FuzeOS...".
+   - Dossier caché `/etc/skel/.FuzeCorp_Confidentiel/` avec 3 fichiers texte rigolos (faux bilan financier de Paladium/Recube, plans secrets de Didier, et note secrète sur Capitaine Quiz).
+
+Livrables attendus dès cette réponse :
+1. L'arborescence complète du projet `fuze-os/`.
+2. Le script principal `build-fuzeos.sh` complet et prêt à lancer qui génère tous les fichiers, icônes SVG, `.desktop`, configurations et easter eggs.
+3. Un fichier `README.md` court expliquant comment tester en VM et générer l'ISO avec Cubic.le readme me # FuzeOS — FuzeCorp Edition
+
+Distro Ubuntu 24.04 (Xubuntu/XFCE) aux couleurs de Fuze III. Tout est généré par `build-fuzeos.sh`.
+
+## 1. Tester en VM (2 min)
+
+1. Crée une VM (VirtualBox/QEMU) avec l'ISO **Xubuntu 24.04**, installe-la.
+2. Dans la VM :
+   ```bash
+   sudo ./build-fuzeos.sh
+   sudo reboot
+   ```
+   Connexion : `didier` / `fuzecorp` (change avec `FUZE_PASS=... sudo -E ./build-fuzeos.sh`).
+   Pas de XFCE sur ta base ? `sudo INSTALL_DESKTOP=1 ./build-fuzeos.sh`.
+
+## 2. Générer l'ISO avec Cubic
+
+1. `sudo apt install cubic`, puis lance Cubic avec l'ISO **Xubuntu 24.04** en entrée.
+2. Quand le terminal chroot s'ouvre, copie le script (bouton « Copy ») puis :
+   ```bash
+   chmod +x build-fuzeos.sh && ./build-fuzeos.sh
+   ```
+3. Page Packages : garde les paquets par défaut → Next → compression → Generate.
+4. Teste l'ISO dans une VM. Le live user `didier` et l'hôte `fuzecorp-pc` sont fixés via `casper.conf`.
+
+## 3. Alternative live-build
+
+```bash
+DESTDIR=./rootfs ./build-fuzeos.sh      # génère seulement les fichiers
+cp -r rootfs/* config/includes.chroot/  # puis lb build
+```
+
+## Contenu
+
+| Élément | Où |
+|---|---|
+| Fond d'écran SVG (+ PNG) | `/usr/share/backgrounds/fuzeos/` |
+| Menu « FuzeCorp » + icônes | `/etc/xdg/menus/applications-merged/fuzecorp.menu`, `/usr/share/applications/fuzeos-*.desktop` |
+| Raccourcis bureau + clé USB piège | `/etc/skel/Desktop/` |
+| Commandes `didier`, `geiger`, `fuzeos-welcome` | `/usr/local/bin/` |
+| Dossier caché | `/etc/skel/.FuzeCorp_Confidentiel/` |
+| Recube | `install-recube.sh` / `recube-launch` |
+
+## Notes
+
+- **Recube** : le script cherche un `.deb`/`.AppImage` Linux sur `https://recube.gg/telecharger`. Si la page est dynamique (JS), donne le lien direct : `RECUBE_URL=<lien> install-recube.sh`. Sans réseau dans le chroot Cubic, ça passe en avertissement : lance-le après l'installation.
+- Les citations (hors les deux de ton cahier des charges), faits et documents du dossier confidentiel sont **parodiques et inventés**.
+- Les liens des chaînes sont ceux de ton cahier des charges : vérifie-les avant de tourner la vidéo.

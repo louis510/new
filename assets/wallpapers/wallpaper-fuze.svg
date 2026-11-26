@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="bg-fuze" cx="60%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#3a1104"/>
+      <stop offset="50%" stop-color="#190906"/>
+      <stop offset="100%" stop-color="#0a0505"/>
+    </radialGradient>
+    <linearGradient id="fire" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF4500"/>
+      <stop offset="50%" stop-color="#FF8C00"/>
+      <stop offset="100%" stop-color="#FFD700"/>
+    </linearGradient>
+    <filter id="glow-fire" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="halo-fire" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="90"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg-fuze)"/>
+
+  <!-- Halo chaud studio YouTube -->
+  <circle cx="1350" cy="540" r="450" fill="#FF4500" opacity="0.25" filter="url(#halo-fire)"/>
+  <circle cx="1350" cy="540" r="250" fill="#FFB000" opacity="0.20" filter="url(#halo-fire)"/>
+
+  <!-- Éléments géométriques studio -->
+  <g opacity="0.15">
+    <circle cx="1350" cy="540" r="480" fill="none" stroke="#FF4500" stroke-width="2" stroke-dasharray="12 12"/>
+    <circle cx="1350" cy="540" r="380" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+    <circle cx="1350" cy="540" r="280" fill="none" stroke="#FF4500" stroke-width="2" stroke-dasharray="6 6"/>
+  </g>
+
+  <!-- Grand Logo Fuze YouTube / Casque / F -->
+  <g transform="translate(1150, 340)">
+    <polygon points="200,20 380,120 380,320 200,420 20,320 20,120" fill="#1f0a05" stroke="url(#fire)" stroke-width="12" filter="url(#glow-fire)"/>
+    <polygon points="200,60 340,140 340,300 200,380 60,300 60,140" fill="none" stroke="#FF4500" stroke-opacity="0.3" stroke-width="3"/>
+    <!-- Grand F de Fuze III -->
+    <text x="200" y="275" text-anchor="middle" font-family="'Segoe UI', Roboto, sans-serif" font-size="200" font-weight="900" fill="url(#fire)" filter="url(#glow-fire)">F</text>
+    <text x="250" y="320" font-family="'Segoe UI', Roboto, sans-serif" font-size="70" font-weight="900" fill="#ffffff">III</text>
+  </g>
+
+  <!-- Titre Fuze Edition -->
+  <g transform="translate(180, 380)">
+    <g filter="url(#glow-fire)">
+      <polygon points="60,0 120,35 120,105 60,140 0,105 0,35" fill="#1f0a05" stroke="url(#fire)" stroke-width="8"/>
+      <text x="60" y="95" text-anchor="middle" font-family="sans-serif" font-size="70" font-weight="bold" fill="#FFD700">F</text>
+    </g>
+
+    <text x="160" y="80" font-family="'Segoe UI', Roboto, sans-serif" font-size="95" font-weight="900" fill="#ffffff">FUZE<tspan fill="#FF4500">OS</tspan></text>
+    <text x="165" y="135" font-family="'Segoe UI', Roboto, sans-serif" font-size="30" font-weight="700" fill="#FF8C00" letter-spacing="14">FUZE EDITION</text>
+    
+    <rect x="165" y="160" width="540" height="6" rx="3" fill="url(#fire)"/>
+    
+    <text x="165" y="220" font-family="'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="400" fill="#ffded4" opacity="0.9">« Bienvenue dans le setup officiel de la FuzeCorp ! »</text>
+    <text x="165" y="260" font-family="'Segoe UI', Roboto, sans-serif" font-size="18" font-style="italic" fill="#FF4500">Pour les créateurs, gamers &amp; abonnés</text>
+  </g>
+
+  <g transform="translate(180, 940)">
+    <rect x="0" y="0" width="200" height="42" rx="8" fill="#1f0a05" stroke="#FF4500" stroke-width="2"/>
+    <text x="100" y="27" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFD700">YOUTUBE READY</text>
+
+    <rect x="220" y="0" width="180" height="42" rx="8" fill="#1f0a05" stroke="#FF8C00" stroke-width="2"/>
+    <text x="310" y="27" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#ffffff">STUDIO PERFORMANCE</text>
+  </g>
+</svg>

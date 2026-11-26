@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# =====================================================================
+# FuzeOS — Message d'accueil du Terminal
+# =====================================================================
+set -euo pipefail
+
+C_VIO="\e[1;38;2;123;44;191m"
+C_CYA="\e[1;38;2;0;229;255m"
+C_ORA="\e[1;38;2;255;69;0m"
+C_RST="\e[0m"
+
+echo ""
+cat << "EOF"
+  ███████╗██╗   ██╗███████╗███████╗     ██████╗ ███████╗
+  ██╔════╝██║   ██║╚══███╔╝██╔════╝    ██╔═══██╗██╔════╝
+  █████╗  ██║   ██║  ███╔╝ █████╗      ██║   ██║███████╗
+  ██╔══╝  ██║   ██║ ███╔╝  ██╔══╝      ██║   ██║╚════██║
+  ██║     ╚██████╔╝███████╗███████╗    ╚██████╔╝███████║
+  ╚═╝      ╚═════╝ ╚══════╝╚══════╝     ╚═════╝ ╚══════╝
+EOF
+echo ""
+
+# Petit Didier en ASCII
+cat << "EOF"
+            [████████]
+            [█ ^  ^ █]
+            [█ @  @ █]
+            [█ ~~~~ █]
+            [████████]
+EOF
+
+CITATIONS=(
+  "J'ai des idées débiles, et je les documente ici !"
+  "Encore une peluche Didier vendue..."
+  "Didier, valide-moi ça."
+  "Ça ne coûte rien d'essayer. Enfin si, ça coûte du Paladium."
+  "Je ne suis pas riche, j'ai juste énormément d'obsidienne."
+  "Aujourd'hui, on va faire quelque chose d'inutile. Et on va le faire à fond."
+  "Non mais là, c'est de la folie. Enfin, c'est surtout de la FuzeCorp."
+  "Un bug ? Non, c'est une feature brevetée FuzeCorp."
+)
+Q="${CITATIONS[$RANDOM % ${#CITATIONS[@]}]}"
+
+echo ""
+echo -e "  ${C_CYA}« $Q »${C_RST}"
+echo -e "  ${C_VIO}— Fuze III (Citation officielle FuzeOS)${C_RST}"
+echo ""
+
+# Stats système
+if command -v fastfetch >/dev/null 2>&1; then
+  fastfetch -l small 2>/dev/null || fastfetch 2>/dev/null || true
+elif command -v neofetch >/dev/null 2>&1; then
+  neofetch --off 2>/dev/null || true
+else
+  echo -e "  ${C_ORA}Système :${C_RST} $(uname -srm) | Uptime : $(uptime -p 2>/dev/null || uptime)"
+fi
+echo ""

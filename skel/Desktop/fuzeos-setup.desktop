@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Configuration FuzeOS
+Comment=Changer d'édition (Didier, Fuze, Paladium, Recube) et régler les paramètres
+Exec=/usr/local/bin/fuzeos-setup-wizard --force
+Icon=fuzeos-setup
+Terminal=false
+Categories=X-FuzeCorp;Settings;
+StartupNotify=true

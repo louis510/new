@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Capitaine Quiz (Chaîne Secrète)
+Comment=Chut... personne ne doit savoir que tu es ici.
+Exec=xdg-open https://www.youtube.com/@CapitaineQuiz
+Icon=fuzeos-capquiz
+Terminal=false
+Categories=X-FuzeCorp;
+StartupNotify=true

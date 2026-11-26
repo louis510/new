@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Fiouze (Gaming)
+Comment=La chaîne gaming officielle de Fuze
+Exec=xdg-open https://www.youtube.com/@FuzePlays
+Icon=fuzeos-fiouze
+Terminal=false
+Categories=X-FuzeCorp;
+StartupNotify=true

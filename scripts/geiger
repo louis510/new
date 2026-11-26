@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# =====================================================================
+# FuzeOS — Commande 'geiger' (Compteur Geiger FuzeCorp)
+# Mesure humoristique de la radioactivité du PC (Température CPU + RAM)
+# =====================================================================
+set -euo pipefail
+
+cpu_temp() {
+  local z v
+  for z in /sys/class/thermal/thermal_zone*/temp; do
+    [[ -r $z ]] || continue
+    v=$(<"$z")
+    [[ $v =~ ^[0-9]+$ ]] && { echo $((v / 1000)); return; }
+  done
+  command -v sensors >/dev/null && sensors 2>/dev/null | grep -m1 -oE '[0-9]+(\.[0-9]+)?°C' | grep -oE '^[0-9]+' || true
+}
+
+render() {
+  local t sim="" rt ru pct u lvl col n i bar=""
+  t=$(cpu_temp)
+  [[ -z "$t" ]] && { t=$((38 + RANDOM % 14)); sim=" (valeur simulée)"; }
+  read -r rt ru < <(free -m 2>/dev/null | awk '/^Mem:/{print $2, $3}' || echo "8192 3200")
+  [[ -z "$rt" || "$rt" -eq 0 ]] && { rt=8192; ru=3200; }
+  pct=$((ru * 100 / rt))
+  u=$((8 + (t > 30 ? (t - 30) * 35 : 0) + pct * 12))
+
+  if   (( u < 200 )); then lvl="Niveau Banane 🍌 — Tout va bien dans le studio"; col="0;229;255"
+  elif (( u < 500 )); then lvl="Uranium de Cuisine ☢ — On surveille les réacteurs"; col="255;200;0"
+  elif (( u < 900 )); then lvl="Odeur de Paladium en Fusion 🔥 — Surchauffe imminente"; col="255;69;0"
+  else                     lvl="ÉVACUEZ LA FUZECORP IMMÉDIATEMENT !!! ☢☢☢"; col="255;0;60"; fi
+
+  n=$((u * 30 / 1200))
+  (( n > 30 )) && n=30
+  for ((i=0; i<30; i++)); do (( i < n )) && bar+="█" || bar+="░"; done
+
+  echo ""
+  printf '  \e[1;38;2;255;69;0m☢  COMPTEUR GEIGER FUZECORP v2.0  ☢\e[0m\n\n'
+  printf '  CPU  : %s°C%s\n  RAM  : %s%% (%s/%s Mo)\n\n' "$t" "$sim" "$pct" "$ru" "$rt"
+  printf '  \e[1;38;2;%sm[%s] %d.%02d µSv/h\e[0m\n' "$col" "$bar" $((u/100)) $((u%100))
+  printf '  \e[38;2;%sm%s\e[0m\n\n  ' "$col" "$lvl"
+
+  for ((i=0; i < u/80 + 1 && i < 16; i++)); do printf 'tic '; done
+  printf '\n\n'
+}
+
+if [[ "${1:-}" == "-l" ]]; then
+  while true; do
+    clear
+    render
+    echo "  (Appuyez sur Ctrl+C pour quitter)"
+    sleep 1
+  done
+else
+  render
+fi

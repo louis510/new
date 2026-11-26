@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Clé USB trouvée par terre
+Comment=Ne clique surtout pas là-dessus !
+Exec=/usr/local/bin/fuzeos-usb-trap
+Icon=fuzeos-usb
+Terminal=false
+Categories=X-FuzeCorp;
+StartupNotify=false

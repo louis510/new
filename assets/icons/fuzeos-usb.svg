@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="54" fill="#0D0D12"/>
+  <rect x="12" y="12" width="232" height="232" rx="46" fill="none" stroke="#FF4500" stroke-width="8"/>
+  <rect x="100" y="55" width="56" height="40" rx="4" fill="#d0d0d0"/>
+  <rect x="110" y="65" width="12" height="15" fill="#0D0D12"/>
+  <rect x="134" y="65" width="12" height="15" fill="#0D0D12"/>
+  <rect x="88" y="95" width="80" height="95" rx="10" fill="#FF4500"/>
+  <text x="128" y="155" text-anchor="middle" font-family="'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#ffffff">VIRUS?</text>
+  <text x="128" y="222" text-anchor="middle" font-family="'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900" fill="#FF8C00">CLÉ USB</text>
+</svg>
