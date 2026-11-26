@@ -3,7 +3,7 @@ name: Construction Automatique ISO FuzeOS
 on:
   push:
     branches: [ main, master ]
-  workflow_dispatch: # Permet de lancer la création en 1 clic depuis le bouton sur GitHub
+  workflow_dispatch:
 
 jobs:
   build:
@@ -12,10 +12,15 @@ jobs:
       - name: Récupérer le code source
         uses: actions/checkout@v4
 
-      - name: Installer les dépendances de compilation ISO
+      - name: Libérer de l'espace disque sur le serveur
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost
+          sudo docker image prune --all --force || true
+
+      - name: Installer les dépendances
         run: |
           sudo apt-get update
-          sudo apt-get install -y xorriso squashfs-tools isolinux syslinux-utils rsync wget curl
+          sudo apt-get install -y xorriso squashfs-tools isolinux syslinux-utils rsync wget curl p7zip-full
 
       - name: Compiler l'ISO FuzeOS (FuzeCorp Edition)
         run: |
